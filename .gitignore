@@ -1,5 +1,5 @@
 # ContainerLab runtime artifacts
-clab/clab-*/
+**/clab/clab-*/
 *.bak
 
 # Python
