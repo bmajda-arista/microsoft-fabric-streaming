@@ -1,0 +1,18 @@
+services:
+  gnmic:
+    image: ghcr.io/openconfig/gnmic:latest
+    container_name: gnmic-tunnel-server
+    hostname: gnmic-tunnel-server
+    restart: unless-stopped
+    command: subscribe --use-tunnel-server --config /app/gnmic.yml
+    volumes:
+      - ./gnmic.yml:/app/gnmic.yml:ro
+      - ./output:/app/output
+    networks:
+      mgmt:
+        ipv4_address: 172.16.1.200
+
+networks:
+  mgmt:
+    external: true
+    name: custom_mgmt

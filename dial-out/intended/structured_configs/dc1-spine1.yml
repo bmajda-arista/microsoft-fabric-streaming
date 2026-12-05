@@ -83,6 +83,20 @@ loopback_interfaces:
   description: ROUTER_ID
   shutdown: false
   ip_address: 10.255.0.1/32
+management_api_gnmi:
+  provider: eos-native
+  transport:
+    grpc:
+    - name: MGMT
+      vrf: MGMT
+    grpc_tunnels:
+    - name: dial-out
+      vrf: MGMT
+      destination:
+        address: 172.16.1.200
+        port: 57401
+      target:
+        use_serial_number: true
 management_api_http:
   enable_https: true
   enable_vrfs:

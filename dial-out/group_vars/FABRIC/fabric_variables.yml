@@ -69,3 +69,19 @@ ntp_settings:
   server_vrf: use_mgmt_interface_vrf
   servers:
     - name: 0.pool.ntp.org
+
+# gNMI dial-out — EOS initiates gRPC tunnel to gnmic tunnel-server
+custom_structured_configuration_management_api_gnmi:
+  provider: eos-native
+  transport:
+    grpc:
+      - name: MGMT
+        vrf: MGMT
+    grpc_tunnels:
+      - name: dial-out
+        vrf: MGMT
+        destination:
+          address: 172.16.1.200
+          port: 57401
+        target:
+          use_serial_number: true
