@@ -1,0 +1,14 @@
+# ContainerLab runtime artifacts
+clab/clab-*/
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Ansible
+*.retry
+
+# OS
+.DS_Store
