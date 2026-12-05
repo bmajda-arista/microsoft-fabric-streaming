@@ -68,15 +68,14 @@ outputs:
     file-type: stdout
     format: json
 
-  # Kafka -> Fabric Eventstream (activate in Phase 3)
-  # kafka-eventstream:
-  #   type: kafka
-  #   address: ${EVENTHUB_BOOTSTRAP_SERVER}
-  #   topic: ${EVENTHUB_TOPIC}
-  #   format: json
-  #   sasl:
-  #     mechanism: PLAIN
-  #     user: "$ConnectionString"
-  #     password: ${EVENTHUB_CONNECTION_STRING}
-  #   tls: {}
-  #   compression: gzip
+  kafka-eventstream:
+    type: kafka
+    address: ${EVENTHUB_BOOTSTRAP_SERVER}
+    topic: ${EVENTHUB_TOPIC}
+    format: json
+    sasl:
+      mechanism: PLAIN
+      user: "$$ConnectionString"
+      password: ${EVENTHUB_CONNECTION_STRING}
+    tls: {}
+    compression: gzip

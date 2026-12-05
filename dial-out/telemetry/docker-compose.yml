@@ -4,6 +4,8 @@ services:
     container_name: gnmic-tunnel-server
     hostname: gnmic-tunnel-server
     restart: unless-stopped
+    env_file:
+      - .env
     command: subscribe --use-tunnel-server --config /app/gnmic.yml
     volumes:
       - ./gnmic.yml:/app/gnmic.yml:ro
