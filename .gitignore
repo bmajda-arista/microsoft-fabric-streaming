@@ -10,5 +10,9 @@ __pycache__/
 # Ansible
 *.retry
 
+# Telemetry secrets and output
+**/telemetry/.env
+**/telemetry/output/*.out
+
 # OS
 .DS_Store

@@ -119,6 +119,12 @@ loopback_interfaces:
   shutdown: false
   vrf: VRF11
   ip_address: 10.255.11.6/32
+management_api_gnmi:
+  provider: eos-native
+  transport:
+    grpc:
+    - name: MGMT
+      vrf: MGMT
 management_api_http:
   enable_https: true
   enable_vrfs:

@@ -69,3 +69,11 @@ ntp_settings:
   server_vrf: use_mgmt_interface_vrf
   servers:
     - name: 0.pool.ntp.org
+
+# gNMI streaming telemetry — gRPC transport in VRF MGMT, port 6030
+custom_structured_configuration_management_api_gnmi:
+  provider: eos-native
+  transport:
+    grpc:
+      - name: MGMT
+        vrf: MGMT
