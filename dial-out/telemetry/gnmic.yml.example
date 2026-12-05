@@ -1,0 +1,80 @@
+# gnmic.yml.example
+# Copy as gnmic.yml and fill kafka section with real values.
+# gnmic.yml is gitignored — never commit secrets.
+
+username: arista
+password: arista
+insecure: true
+
+tunnel-server:
+  address: ":57401"
+  insecure: true
+
+targets:
+  "*":
+    subscriptions:
+      - interface_counters
+      - interface_oper_status
+      - bgp_neighbors
+      - system_memory
+      - system_cpu
+      - mlag
+
+subscriptions:
+  interface_counters:
+    paths:
+      - /interfaces/interface/state/counters
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  interface_oper_status:
+    paths:
+      - /interfaces/interface/state/oper-status
+    mode: stream
+    stream-mode: on_change
+
+  bgp_neighbors:
+    paths:
+      - /network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state
+    mode: stream
+    stream-mode: on_change
+
+  system_memory:
+    paths:
+      - /system/memory/state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  system_cpu:
+    paths:
+      - /system/cpus/cpu/state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  mlag:
+    paths:
+      - /Sysdb/mlag/status
+    mode: stream
+    stream-mode: on_change
+    encoding: proto
+
+outputs:
+  local-file:
+    type: file
+    file-type: stdout
+    format: json
+
+  kafka-eventstream:
+    type: kafka
+    address: <namespace>.servicebus.windows.net:9093
+    topic: <event-hub-name>
+    format: json
+    sasl:
+      mechanism: PLAIN
+      user: "$ConnectionString"
+      password: "<connection-string-primary-key>"
+    tls: {}
+    compression: gzip

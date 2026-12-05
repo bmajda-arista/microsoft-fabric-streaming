@@ -12,6 +12,7 @@ __pycache__/
 
 # Telemetry secrets and output
 **/telemetry/.env
+**/telemetry/gnmic.yml
 **/telemetry/output/*.out
 
 # OS

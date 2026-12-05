@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-    command: subscribe --use-tunnel-server --config /app/gnmic.yml
+    command: subscribe --use-tunnel-server --config /app/gnmic.yml --log
     volumes:
       - ./gnmic.yml:/app/gnmic.yml:ro
       - ./output:/app/output
