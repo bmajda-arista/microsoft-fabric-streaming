@@ -78,8 +78,8 @@ custom_structured_configuration_management_api_gnmi:
       - name: MGMT
         vrf: MGMT
 
-# OTel Collector on-box daemon
+# gnmic on-box daemon — runs in VRF MGMT, reads gNMI from localhost:6030
 custom_structured_configuration_daemons:
-  - name: otelcol
-    exec: "/mnt/flash/otelcol --config /mnt/flash/otelcol-config.yaml"
+  - name: gnmic
+    exec: "/usr/sbin/ip netns exec ns-MGMT /mnt/flash/gnmic subscribe --config /mnt/flash/gnmic-onbox.yml"
     enabled: true

@@ -13,8 +13,8 @@ topology:
             image: ceos:latest
             binds:
               - interface_mapping.json:/mnt/flash/EosIntfMapping.json:ro
-              - otelcol:/mnt/flash/otelcol
-              - otelcol-config.yaml:/mnt/flash/otelcol-config.yaml:ro
+              - gnmic:/mnt/flash/gnmic
+              - gnmic-onbox.yml:/mnt/flash/gnmic-onbox.yml:ro
     defaults:
         kind: arista_ceos
     nodes:

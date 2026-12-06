@@ -1,0 +1,79 @@
+# gnmic-onbox.yml
+# On-box gNMI collector — runs as EOS daemon inside each switch.
+# Reads gNMI from localhost:6030, exports to local file + Kafka.
+
+username: arista
+password: arista
+insecure: true
+log-file: /mnt/flash/gnmic.log
+
+targets:
+  localhost:6030:
+    subscriptions:
+      - interface_counters
+      - interface_oper_status
+      - bgp_neighbors
+      - system_memory
+      - system_cpu
+      - mlag
+
+subscriptions:
+  interface_counters:
+    paths:
+      - /interfaces/interface/state/counters
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  interface_oper_status:
+    paths:
+      - /interfaces/interface/state/oper-status
+    mode: stream
+    stream-mode: on_change
+
+  bgp_neighbors:
+    paths:
+      - /network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state
+    mode: stream
+    stream-mode: on_change
+
+  system_memory:
+    paths:
+      - /system/memory/state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  system_cpu:
+    paths:
+      - /system/cpus/cpu/state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  mlag:
+    paths:
+      - /Sysdb/mlag/status
+    mode: stream
+    stream-mode: on_change
+    encoding: proto
+
+outputs:
+  local-file:
+    type: file
+    file-type: file
+    filename: /mnt/flash/gnmic-output.json
+    format: json
+
+  # Kafka -> Fabric Eventstream (uncomment and fill for cloud export)
+  # kafka-eventstream:
+  #   type: kafka
+  #   address: <namespace>.servicebus.windows.net:9093
+  #   topic: <event-hub-name>
+  #   format: json
+  #   sasl:
+  #     mechanism: PLAIN
+  #     user: $ConnectionString
+  #     password: "<connection-string>"
+  #   tls: {}
+  #   compression: gzip

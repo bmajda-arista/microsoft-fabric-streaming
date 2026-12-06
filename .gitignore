@@ -15,8 +15,9 @@ __pycache__/
 **/telemetry/gnmic.yml
 **/telemetry/output/*.out
 
-# OTel Collector binary (365MB, download separately)
+# On-box binaries (download separately)
 **/clab/otelcol
+**/clab/gnmic
 
 # OS
 .DS_Store

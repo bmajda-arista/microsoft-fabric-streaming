@@ -231,8 +231,8 @@ daemon TerminAttr
 
 ```eos
 !
-daemon otelcol
-   exec /mnt/flash/otelcol --config /mnt/flash/otelcol-config.yaml
+daemon gnmic
+   exec /usr/sbin/ip netns exec ns-MGMT /mnt/flash/gnmic subscribe --config /mnt/flash/gnmic-onbox.yml
    no shutdown
 ```
 
