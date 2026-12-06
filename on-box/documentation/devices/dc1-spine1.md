@@ -217,7 +217,7 @@ daemon TerminAttr
 ```eos
 !
 daemon gnmic
-   exec /usr/sbin/ip netns exec ns-MGMT /mnt/flash/gnmic subscribe --config /mnt/flash/gnmic-onbox.yml
+   exec /usr/sbin/ip netns exec ns-MGMT /mnt/flash/gnmic-wrapper.sh
    no shutdown
 ```
 

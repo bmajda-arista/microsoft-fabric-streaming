@@ -15,9 +15,10 @@ __pycache__/
 **/telemetry/gnmic.yml
 **/telemetry/output/*.out
 
-# On-box binaries (download separately)
+# On-box binaries and secrets (download separately)
 **/clab/otelcol
 **/clab/gnmic
+**/clab/gnmic.env
 
 # OS
 .DS_Store

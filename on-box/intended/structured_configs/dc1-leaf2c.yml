@@ -13,7 +13,7 @@ daemon_terminattr:
   smashexcludes: ale,flexCounter,hardware,kni,pulse,strata
 daemons:
 - name: gnmic
-  exec: /usr/sbin/ip netns exec ns-MGMT /mnt/flash/gnmic subscribe --config /mnt/flash/gnmic-onbox.yml
+  exec: /usr/sbin/ip netns exec ns-MGMT /mnt/flash/gnmic-wrapper.sh
   enabled: true
 enable_password:
   disabled: true

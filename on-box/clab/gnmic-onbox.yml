@@ -65,15 +65,14 @@ outputs:
     filename: /mnt/flash/gnmic-output.json
     format: json
 
-  # Kafka -> Fabric Eventstream (uncomment and fill for cloud export)
-  # kafka-eventstream:
-  #   type: kafka
-  #   address: <namespace>.servicebus.windows.net:9093
-  #   topic: <event-hub-name>
-  #   format: json
-  #   sasl:
-  #     mechanism: PLAIN
-  #     user: $ConnectionString
-  #     password: "<connection-string>"
-  #   tls: {}
-  #   compression: gzip
+  kafka-eventstream:
+    type: kafka
+    address: ${EVENTHUB_BOOTSTRAP_SERVER}
+    topic: ${EVENTHUB_TOPIC}
+    format: json
+    sasl:
+      mechanism: PLAIN
+      user: ${SASL_USER}
+      password: ${EVENTHUB_CONNECTION_STRING}
+    tls: {}
+    compression: gzip
