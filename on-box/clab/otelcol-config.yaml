@@ -1,0 +1,61 @@
+# OpenTelemetry Collector config — on-box daemon on Arista cEOS.
+# Reads gNMI from localhost:6030, exports to local file + Kafka (Fabric Eventstream).
+
+receivers:
+  gnmi:
+    targets:
+      - address: localhost:6030
+        username: arista
+        password: arista
+        tls:
+          insecure: true
+    subscriptions:
+      - name: interface_counters
+        path: /interfaces/interface/state/counters
+        mode: sample
+        sample_interval: 30s
+
+      - name: interface_oper_status
+        path: /interfaces/interface/state/oper-status
+        mode: on_change
+
+      - name: bgp_neighbors
+        path: /network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state
+        mode: on_change
+
+      - name: system_memory
+        path: /system/memory/state
+        mode: sample
+        sample_interval: 30s
+
+      - name: system_cpu
+        path: /system/cpus/cpu/state
+        mode: sample
+        sample_interval: 30s
+
+exporters:
+  file/local:
+    path: /mnt/flash/otelcol-output.json
+    rotation:
+      max_megabytes: 10
+      max_backups: 2
+
+  # Kafka -> Fabric Eventstream (uncomment and fill values for cloud export)
+  # kafka:
+  #   brokers:
+  #     - <namespace>.servicebus.windows.net:9093
+  #   topic: <event-hub-name>
+  #   encoding: otlp_json
+  #   auth:
+  #     sasl:
+  #       mechanism: PLAIN
+  #       username: "$ConnectionString"
+  #       password: "<connection-string>"
+  #   tls:
+  #     insecure: false
+
+service:
+  pipelines:
+    metrics:
+      receivers: [gnmi]
+      exporters: [file/local]
