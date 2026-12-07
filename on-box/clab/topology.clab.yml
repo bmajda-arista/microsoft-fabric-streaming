@@ -1,5 +1,5 @@
 ---
-name: Single Data Center - L3LS
+name: microsoft-fabric-streaming-single-data-center-l3ls
 prefix: ""
 
 mgmt:
