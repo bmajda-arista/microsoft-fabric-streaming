@@ -246,7 +246,6 @@ EVENTHUB_CONNECTION_STRING='<connection-string-primary-key>'
 ```
 microsoft-fabric-streaming/
 +-- Makefile                    # build/start/stop targets for all variants
-+-- AGENT_BRIEF.md              # project specification and phases
 +-- README.md                   # this file
 |
 +-- dial-in/                    # Variant 1: Telegraf gNMI dial-in
